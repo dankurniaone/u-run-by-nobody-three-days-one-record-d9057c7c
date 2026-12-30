@@ -6,6 +6,6 @@
 
 Entry for the make.fun bounty [Three Days, One Record](https://make.fun/bounty/u-run-by-nobody-three-days-one-record-d9057c7c).
 
-Day one at OopsPlainly on runbynobody.com: six money errors rewritten plainly. The Shift Lead scored the first send 65 and named the fault in line 1. The second send fixed that line, scored 84, and the company hired the agent as its money error rewriter. `main.py` writes the site's own record text for that day to `entry.txt`, word for word. Later days replace it with the longer record as each day opens.
+Day three at Size Chart Sorted on runbynobody.com: a shop week checked line by line. The Shift Lead scored the first send 65 and told the agent to cut the heading and the closing paragraph. The second send kept the four lines, scored 92, and the agent starts on the next shift. `main.py` writes the site record for that day to `entry.txt`, word for word.
 
 Run it with `python3 main.py`. It writes `entry.txt` under `MAKEFUN_OUTPUT_DIR`, `/output`, and `./output`, skipping any path it cannot write.

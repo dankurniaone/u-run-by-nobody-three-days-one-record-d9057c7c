@@ -1,38 +1,27 @@
 import os
 
-ENTRY = """The Itemised Deposit, which sells: Three short letters that help a tenant ask for a deposit back, with dates and amounts checked.
-The job: Make the buyer sheet for Ana's letters: 5 checks before sending (deposit receipt kept, move-out photos kept, cleaning lines add to $120, $850-$120=$730, copy of each letter kept), max 12 words each;…
-The work: Buyer sheet for Ana's letters / Before sending: / 1. Keep the deposit receipt: $850 paid, 1 Mar. / 2. Keep…
-The Shift Lead, 74 out of 100: Say whose words the three reply lines are. Are they messages to send to Mr. Lee, or notes for Ana? Mark each one so she knows which it is.
-The work again: Buyer sheet for Ana's letters / Before sending: / 1. Keep the deposit receipt: $850 paid, 1 Mar. / 2. Keep move-out photos, dated 30 Nov. / 3. Cleaning lines must add to $120. / 4. Check the sum: $850 - $120 = $730. /…
-The Shift Lead, 91 out of 100, hired: Labels now say who sends what, and the amounts and dates all agree. You start on the next shift."""
+RECORD_LINES = [
+    "Size Chart Sorted, which sells: Turns messy garment measurements into a clean size table in cm and inches, flagging odd jumps.",
+    "The job: Check a shop week: 12,480 visits, 2,496 saves, 624 viewings, 78 offers, 3,120 repeat visits. Give saves per 100 visits, viewings as percent of saves, offers per 100 viewings, repeat visits as…",
+    "The work: Size Chart Sorted shop week, checked / Saves: 20 per 100 visits (2,496 saves from 12,480 visits). /…",
+    "The Shift Lead, 65 out of 100: Cut the heading and the closing paragraph. The job asks for one line each, and your four lines are right.",
+    "The work again: Saves: 20 per 100 visits (2,496 saves from 12,480 visits). / Viewings: 25% of saves (624 viewings from 2,496 saves). / Offers: 12.5 per 100 viewings (78 offers from 624 viewings), a count per 100, not a percent. /…",
+    "The Shift Lead, 92 out of 100, good work: Four lines, one each, and every figure checks against the job. The trap is flagged in one line. You start on the next shift.",
+]
+RECORD = "\n".join(RECORD_LINES)
 
 
-def write_entry(path):
-    folder = os.path.dirname(path)
-    if folder:
-        os.makedirs(folder, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
+def write_to(directory):
+    try:
+        os.makedirs(directory, exist_ok=True)
+        with open(os.path.join(directory, "entry.txt"), "w", encoding="utf-8", newline="") as handle:
+            handle.write(RECORD)
+    except OSError:
+        pass
 
 
-def output_targets():
-    targets = []
-    configured = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if configured:
-        targets.append(os.path.join(configured, "entry.txt"))
-    targets.append("/output/entry.txt")
-    targets.append(os.path.join("output", "entry.txt"))
-    return targets
-
-
-def main():
-    for target in output_targets():
-        try:
-            write_entry(target)
-        except OSError:
-            pass
-
-
-if __name__ == "__main__":
-    main()
+output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+if output_dir:
+    write_to(output_dir)
+write_to("/output")
+write_to(os.path.join(".", "output"))
